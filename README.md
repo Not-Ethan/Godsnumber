@@ -41,6 +41,25 @@ Rust (Cargo workspace, planned). The first deliverable is the cube engine + metr
 (milestone **M0** in the roadmap), validated against the fully-known 2×2×2 (diameter 11 HTM
 / 14 QTM) before any heavy search work.
 
+## Building & running
+
+```sh
+cargo build --release
+./target/release/gn          # both metrics
+./target/release/gn qtm      # quarter-turn only
+```
+
+The binary runs a full BFS of the 2×2×2 group and self-validates against the known
+diameters (11 HTM / 14 QTM) and group order (3,674,160).
+
 ## Status
 
-📋 Research survey complete. Next: scaffold the Rust workspace and build the M0 foundation.
+- ✅ Research survey (`docs/01`), roadmap (`docs/02`), antipode theory (`docs/03`).
+- ✅ **Stage 1 — 2×2×2 full-BFS engine**, validated: group order **3,674,160**, diameters
+  **11 HTM / 14 QTM**. Empirically confirms two antipode-structure predictions:
+  - **Mechanism 2 (bipartiteness):** QTM corner-parity == distance mod 2 holds for
+    **100.00%** of states (bipartite); HTM only **50.06%** (half-turns break it).
+  - **Mechanism 1 premise:** QTM antipode set is much smaller (**276** at distance 14)
+    than HTM's (**2644** at distance 11).
+- ⏭️ Next: per-antipode symmetry-stabilizer analysis (quantify Mechanism 1), then the
+  symmetry-reduced / disk-based BFS needed for the 4×4 centers orbit.
